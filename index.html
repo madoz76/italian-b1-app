@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Italiano B1 Cittadinanza</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-top">
+      <h1>Italiano <span class="badge">A2–B1</span></h1>
+      <div class="controls-inline">
+        <button id="speedToggle" class="pill-btn" title="Audio Speed">1.0x</button>
+        <button id="registerToggle" class="pill-btn active" title="Formal vs Informal">Lei (Formale)</button>
+      </div>
+    </div>
+    <p id="dueCounter" class="subtitle">Cards due today: 0</p>
+  </header>
+
+  <main class="container">
+    <!-- Filter Bar -->
+    <section class="filters">
+      <select id="pillarSelect" aria-label="Category">
+        <option value="ALL">All Decks (B1 Exam Mix)</option>
+        <option value="SITUATIONS">1. Situations (School, Doctor, Intro)</option>
+        <option value="SENTENCE_LAB">2. Start a Sentence (Connectors)</option>
+        <option value="VERBS">3. Top 40 Verbs (Present &amp; Past)</option>
+        <option value="CORE_WORDS">4. Top 100 Phrases &amp; 250 Words</option>
+      </select>
+
+      <select id="subFilterSelect" aria-label="Sub-category">
+        <option value="ALL">All Sub-groups</option>
+      </select>
+
+      <select id="tenseSelect" class="hidden" aria-label="Verb Tense">
+        <option value="ALL">All Tenses (Present &amp; Past)</option>
+        <option value="PRESENTE">Presente (Now &amp; Near Future)</option>
+        <option value="PASSATO_PROSSIMO">Passato Prossimo (Past)</option>
+      </select>
+    </section>
+
+    <!-- Flashcard Stage -->
+    <section class="card-stage">
+      <div id="flashcard" class="flashcard">
+        <div class="card-face card-front">
+          <div class="card-meta">
+            <span id="cardTag" class="tag">SITUATION</span>
+            <span id="cardSubTag" class="subtag">School</span>
+          </div>
+          
+          <div class="card-body">
+            <p class="prompt-label">Say this in Italian:</p>
+            <h2 id="promptEn" class="prompt-text">Loading...</h2>
+            <p id="hintText" class="hint-text hidden"></p>
+          </div>
+
+          <div class="action-row" onclick="event.stopPropagation()">
+            <button id="hintBtn" class="icon-btn" title="Show Hint">💡 Hint</button>
+            <button id="speakBtn" class="icon-btn primary-audio" title="Listen in Italian">🔊 Listen</button>
+            <button id="micBtn" class="icon-btn mic-btn" title="Speak & Check">🎤 Speak</button>
+          </div>
+          <p id="speechFeedback" class="speech-feedback"></p>
+          <p class="tap-hint">Tap card to reveal Italian &amp; check answer</p>
+        </div>
+
+        <div class="card-face card-back">
+          <div class="card-meta">
+            <span id="cardTagBack" class="tag">ITALIANO</span>
+            <button id="speakBackBtn" class="mini-audio" onclick="event.stopPropagation()">🔊 Replay</button>
+          </div>
+
+          <div class="card-body">
+            <h2 id="answerIt" class="italian-text">...</h2>
+            <p id="answerEn" class="english-sub">...</p>
+            <div id="grammarNote" class="grammar-note"></div>
+          </div>
+
+          <div class="srs-buttons" onclick="event.stopPropagation()">
+            <button class="srs-btn again" data-quality="1">Again<br><span>&lt;1m</span></button>
+            <button class="srs-btn hard" data-quality="3">Hard<br><span>1d</span></button>
+            <button class="srs-btn good" data-quality="5">Good<br><span>3d</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Data Backup / Sync Bar -->
+    <footer class="utility-bar">
+      <button id="exportBtn" class="text-btn">Export Progress</button>
+      <span>•</span>
+      <button id="importBtn" class="text-btn">Import Progress</button>
+      <input type="file" id="importFile" accept=".json" class="hidden" />
+      <span>•</span>
+      <button id="resetBtn" class="text-btn danger">Reset</button>
+    </footer>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-pillar="SITUATIONS">📞 Situations</button>
+    <button class="nav-btn" data-pillar="SENTENCE_LAB">💬 Starters</button>
+    <button class="nav-btn" data-pillar="VERBS">⚡ 40 Verbs</button>
+    <button class="nav-btn" data-pillar="CORE_WORDS">📚 250 Words</button>
+  </nav>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
